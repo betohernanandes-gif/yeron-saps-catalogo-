@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yeron Hernández SAP'S | SAP'S Sonoro — Catálogo</title>
+  <style>
+    :root {
+      --bg: #0b0912;
+      --card: #161224;
+      --card-2: #1f1933;
+      --text: #f5f2ff;
+      --muted: #b6aecf;
+      --gold: #ffcc33;
+      --pink: #ff2e7e;
+      --cyan: #25f4ee;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #24133b 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 28px 20px 18px;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+    .brand p { margin: 6px 0 0; color: var(--muted); max-width: 640px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--pink), var(--gold));
+      color: #110b1c;
+    }
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .controls {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    input, select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+    }
+    input { flex: 1 1 240px; }
+    .grid {
+      max-width: 1120px;
+      margin: 20px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+    .cover-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(135deg, #2a1042, #120d21);
+      overflow: hidden;
+    }
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hotspot {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(11, 9, 18, 0.85);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .badge {
+      font-size: 0.74rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .title { margin: 0; font-size: 1.05rem; }
+    .quote { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
+    .card-actions { margin-top: auto; display: flex; gap: 8px; padding-top: 8px; }
+    .card-actions .btn { flex: 1; justify-content: center; padding: 9px 10px; font-size: 0.84rem; }
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    /* Modal */
+    dialog {
+      width: min(540px, 92vw);
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 0;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+    .modal-inner { padding: 22px; display: grid; gap: 12px; }
+    .modal-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .modal-top h2 { margin: 0; color: var(--gold); font-size: 1.25rem; }
+    .close-btn {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .meta-box {
+      background: var(--card-2);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+    .status-note {
+      max-width: 1120px;
+      margin: 12px auto 0;
+      padding: 0 20px;
+      color: var(--cyan);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1 id="artistName">Yeron Hernández SAP'S</h1>
+      <p id="artistBio">Cargando catálogo oficial...</p>
+    </div>
+    <a id="ytLink" class="btn btn-primary" href="https://www.youtube.com/@YeronHernández-t8m" target="_blank" rel="noopener">
+      Canal Oficial YouTube
+    </a>
+  </header>
+
+  <div class="status-note" id="statusNote"></div>
+
+  <section class="controls">
+    <input id="searchInput" type="search" placeholder="Buscar canción, frase o dedicatoria..." />
+    <select id="genreFilter">
+      <option value="">Todos los estilos</option>
+    </select>
+  </section>
+
+  <main class="grid" id="catalogGrid"></main>
+
+  <dialog id="trackModal">
+    <div class="modal-inner">
+      <div class="modal-top">
+        <div>
+          <div class="badge" id="modalGenre"></div>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button class="close-btn" id="closeModal">Cerrar</button>
+      </div>
+      <p class="quote" id="modalQuote"></p>
+      <div class="meta-box" id="modalRaw"></div>
+      <div class="card-actions">
+        <a id="modalYt" class="btn btn-primary" href="#" target="_blank" rel="noopener">Escuchar en YouTube</a>
+        <button class="btn btn-ghost" id="copyFicha">Copiar ficha</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer>
+    <div id="legalLine">© 2026 Luis Alberto Hernández Cruz</div>
+    <div id="authLine">ID: SAPS-KARMA-AUTH-2C:A7</div>
+  </footer>
+
+  <script>
+    let catalogData = null;
+    let activeTrack = null;
+
+    const FALLBACK_COVER = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3b1254"/>
+            <stop offset="100%" stop-color="#120c24"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="600" fill="url(#g)"/>
+        <circle cx="300" cy="270" r="145" fill="none" stroke="#ffcc33" stroke-width="4" stroke-dasharray="10 8"/>
+        <text x="300" y="265" text-anchor="middle" fill="#ffcc33" font-family="sans-serif" font-size="38" font-weight="bold">SAP'S SONORO</text>
+        <text x="300" y="315" text-anchor="middle" fill="#ff2e7e" font-family="sans-serif" font-size="22">CUMBIA REBAJADA</text>
+      </svg>
+    `);
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch("./catalogo.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("No se pudo leer catalogo.json");
+        catalogData = await res.json();
+        document.getElementById("statusNote").textContent = "Conectado a catalogo.json";
+      } catch {
+        // Respaldo mínimo si se abre directo desde archivo local sin servidor
+        catalogData = {
+          artista: "Yeron Hernández SAP'S",
+          titularDerechos: "Luis Alberto Hernández Cruz",
+          proyecto: "SAP'S Sonoro",
+          authId: "SAPS-KARMA-AUTH-2C:A7",
+          anio: 2026,
+          bio: "Cantante, compositor y artista musical independiente de México.",
+          canalOficial: { url: "https://www.youtube.com/@YeronHernández-t8m" },
+          tracks: []
+        };
+        document.getElementById("statusNote").textContent =
+          "Modo local: publica en GitHub Pages o Cloudflare Pages para cargar catalogo.json automáticamente.";
+      }
+
+      renderHeader();
+      populateGenres();
+      renderTracks();
+    }
+
+    function renderHeader() {
+      document.getElementById("artistName").textContent = catalogData.artista;
+      document.getElementById("artistBio").textContent = `${catalogData.proyecto} — ${catalogData.bio}`;
+      document.getElementById("ytLink").href = catalogData.canalOficial?.url || "#";
+      document.getElementById("legalLine").textContent =
+        `© ${catalogData.anio} ${catalogData.titularDerechos}. Todos los derechos reservados.`;
+      document.getElementById("authLine").textContent = `ID: ${catalogData.authId}`;
+    }
+
+    function populateGenres() {
+      const select = document.getElementById("genreFilter");
+      const genres = [...new Set((catalogData.tracks || []).map(t => t.genero).filter(Boolean))];
+      genres.forEach(g => {
+        const opt = document.createElement("option");
+        opt.value = g;
+        opt.textContent = g;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderTracks() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const g = document.getElementById("genreFilter").value;
+      const grid = document.getElementById("catalogGrid");
+      grid.innerHTML = "";
+
+      const tracks = (catalogData.tracks || []).filter(t => {
+        const matchGenre = !g || t.genero === g;
+        const text = `${t.titulo} ${t.genero} ${t.dedicatoria} ${t.tituloOriginal}`.toLowerCase();
+        return matchGenre && (!q || text.includes(q));
+      });
+
+      tracks.forEach(track => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="cover-wrap">
+            <img src="${track.portada || FALLBACK_COVER}" alt="${track.titulo}" />
+            <button class="hotspot" type="button">Abrir ficha</button>
+          </div>
+          <div class="card-body">
+            <span class="badge">${track.genero || "Cumbia"} · ${track.anio || ""}</span>
+            <h3 class="title">${track.titulo}</h3>
+            <p class="quote">“${track.dedicatoria || ""}”</p>
+            <div class="card-actions">
+              <button class="btn btn-ghost open-btn" type="button">Detalles</button>
+              <a class="btn btn-primary" href="${track.youtubeUrl || "#"}" target="_blank" rel="noopener">YouTube</a>
+            </div>
+          </div>
+        `;
+        const img = card.querySelector("img");
+        img.addEventListener("error", () => { img.src = FALLBACK_COVER; }, { once: true });
+        card.querySelector(".hotspot").addEventListener("click", () => openModal(track));
+        card.querySelector(".open-btn").addEventListener("click", () => openModal(track));
+        grid.appendChild(card);
+      });
+    }
+
+    const modal = document.getElementById("trackModal");
+    function openModal(track) {
+      activeTrack = track;
+      document.getElementById("modalGenre").textContent = `${track.genero || ""} · ID ${track.id}`;
+      document.getElementById("modalTitle").textContent = track.titulo;
+      document.getElementById("modalQuote").textContent = `Dedicatoria: “${track.dedicatoria || ""}”`;
+      document.getElementById("modalRaw").textContent = `Título original: ${track.tituloOriginal || track.titulo}`;
+      document.getElementById("modalYt").href = track.youtubeUrl || catalogData.canalOficial?.url || "#";
+      modal.showModal();
+    }
+
+    document.getElementById("closeModal").addEventListener("click", () => modal.close());
+    document.getElementById("copyFicha").addEventListener("click", async () => {
+      if (!activeTrack) return;
+      const texto = `${activeTrack.titulo} — ${catalogData.artista} (${activeTrack.genero})\n"${activeTrack.dedicatoria}"\n${activeTrack.youtubeUrl}`;
+      await navigator.clipboard?.writeText(texto);
+      document.getElementById("copyFicha").textContent = "¡Copiado!";
+      setTimeout(() => { document.getElementById("copyFicha").textContent = "Copiar ficha"; }, 1400);
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderTracks);
+    document.getElementById("genreFilter").addEventListener("change", renderTracks);
+    loadCatalog();
+  </script>
+</body>
+</html>
